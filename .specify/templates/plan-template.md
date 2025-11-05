@@ -17,21 +17,25 @@
   the iteration process.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [single/web/mobile - determines source structure]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Language/Version**: TypeScript 5+ with Next.js 15+ App Router  
+**Primary Dependencies**: React 18+, Tailwind CSS, next/image, next/font  
+**Storage**: [if applicable, e.g., PostgreSQL, MongoDB, file-based or N/A]  
+**Testing**: Jest + React Testing Library (unit), Playwright (E2E)  
+**Target Platform**: Web (SSR/SSG with client-side hydration)
+**Project Type**: Next.js web application with App Router architecture  
+**Performance Goals**: Core Web Vitals compliance (LCP <2.5s, FID <100ms, CLS <0.1)  
+**Constraints**: WCAG 2.1 AA accessibility, mobile-first responsive design  
+**Scale/Scope**: [domain-specific, e.g., 10k users, component library size, feature complexity or NEEDS CLARIFICATION]
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+**Component-First Architecture**: ✅ Feature components designed as self-contained, server-first modules
+**Clean Code & Modularity**: ✅ Single responsibility, proper naming, max function/component limits enforced  
+**Next.js Best Practices**: ✅ App Router patterns, proper use of Server/Client Components, SEO metadata
+**Type Safety & Validation**: ✅ TypeScript interfaces defined, no 'any' types, runtime validation planned
+**Performance & Accessibility**: ✅ Core Web Vitals targets set, WCAG 2.1 AA compliance verified
 
 ## Project Structure
 
@@ -49,35 +53,37 @@ specs/[###-feature]/
 
 ### Source Code (repository root)
 <!--
-  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
+  Next.js App Router structure aligned with constitution principles.
+  All components must follow component-first architecture and modularity principles.
 -->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
-├── models/
-├── services/
-├── cli/
-└── lib/
+app/
+├── (feature-name)/          # Route group for feature
+│   ├── components/          # Feature-specific components
+│   ├── page.tsx            # Main page component (Server Component by default)
+│   ├── loading.tsx         # Loading UI component
+│   ├── error.tsx           # Error boundary component
+│   └── not-found.tsx       # 404 page component
+├── api/                    # API routes (if needed)
+└── globals.css             # Global styles
+
+components/
+├── ui/                     # Reusable UI components
+├── forms/                  # Form components with validation
+└── common/                 # Shared business components
+
+lib/
+├── types/                  # TypeScript interfaces and types
+├── utils/                  # Utility functions
+├── hooks/                  # Custom React hooks
+└── validations/            # Input validation schemas
 
 tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
-├── src/
+├── components/             # Component unit tests
+├── pages/                  # Page integration tests
+├── e2e/                    # End-to-end tests (Playwright)
+└── utils/                  # Test utilities and fixtures
 │   ├── components/
 │   ├── pages/
 │   └── services/

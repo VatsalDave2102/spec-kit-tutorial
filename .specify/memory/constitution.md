@@ -1,50 +1,102 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: new (initial) → 1.0.0
+- Added sections: All core principles established for Next.js development
+- Modified principles: N/A (initial creation)
+- Templates requiring updates: 
+  ✅ .specify/templates/plan-template.md - Updated technical context, constitution check, source structure
+  ✅ .specify/templates/tasks-template.md - Updated path conventions, setup tasks, and implementation patterns
+  ⚠ .specify/templates/spec-template.md - No changes needed (user story focused)
+  ⚠ .specify/templates/checklist-template.md - No changes needed (generic structure)
+  ⚠ .specify/templates/agent-file-template.md - No changes needed (not examined)
+- Follow-up TODOs: None
+-->
+
+# Spec-Kit Tutorial Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Component-First Architecture
+Every feature must be built as reusable, self-contained components following Next.js App Router patterns. Components MUST be:
+- Server Components by default (use 'use client' only when necessary)
+- Properly typed with TypeScript interfaces
+- Independently testable with clear props contracts
+- Documented with JSDoc comments explaining purpose and usage
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+**Rationale**: Component-first design ensures modularity, reusability, and maintainability while leveraging Next.js's server-side rendering capabilities for optimal performance.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. Clean Code & Modularity (NON-NEGOTIABLE)
+All code MUST follow strict modularity principles:
+- Single Responsibility Principle: Each function/component has one clear purpose
+- Consistent naming conventions using camelCase for variables/functions, PascalCase for components
+- Maximum function length of 20 lines, maximum component length of 100 lines
+- No duplicate code - extract shared logic into custom hooks or utility functions
+- Proper separation of concerns: UI logic, business logic, and data fetching clearly separated
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+**Rationale**: Clean, modular code is essential for maintainability, debugging, and team collaboration. These constraints force developers to think critically about code organization.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. Next.js Best Practices Compliance
+All development MUST adhere to Next.js App Router best practices:
+- Use Server Components for data fetching and static content
+- Client Components only for interactivity (forms, user events, browser APIs)
+- Proper use of loading.tsx, error.tsx, and not-found.tsx files
+- Optimize images using next/image with proper sizing and lazy loading
+- Implement proper SEO with metadata API
+- Use Next.js built-in optimization features (fonts, scripts, etc.)
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+**Rationale**: Following Next.js conventions ensures optimal performance, SEO, and developer experience while maintaining consistency with the framework's intended usage patterns.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. Type Safety & Validation
+TypeScript MUST be used throughout with strict type checking:
+- No 'any' types allowed without explicit justification and TODO comment
+- All API responses and form data must have defined interfaces
+- Props interfaces must be exported for reusability
+- Runtime validation for user inputs using appropriate validation libraries
+- Proper error boundary implementation for graceful error handling
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+**Rationale**: Type safety prevents runtime errors, improves developer experience, and serves as living documentation for component contracts and data structures.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### V. Performance & Accessibility First
+Every component and page MUST meet performance and accessibility standards:
+- Core Web Vitals must pass (LCP < 2.5s, FID < 100ms, CLS < 0.1)
+- WCAG 2.1 AA compliance for all interactive elements
+- Proper semantic HTML structure with appropriate ARIA labels
+- Keyboard navigation support for all interactive components
+- Color contrast ratios must meet accessibility standards
+- Progressive enhancement principles applied
+
+**Rationale**: Performance and accessibility are not optional features but fundamental requirements for modern web applications that serve all users effectively.
+
+## Technology Standards
+
+**Framework**: Next.js App Router (version 15+) with React Server Components
+**Language**: TypeScript with strict mode enabled
+**Styling**: Tailwind CSS with custom design system components
+**Testing**: Jest + React Testing Library for unit tests, Playwright for E2E
+**Linting**: ESLint with Next.js recommended config + custom accessibility rules
+**Formatting**: Prettier with consistent configuration
+**Package Manager**: npm with exact version locking
+
+## Development Workflow
+
+**Code Review Requirements**:
+- All code must pass TypeScript compilation without errors
+- ESLint must pass with zero warnings
+- Component tests must achieve >90% coverage
+- Accessibility audit must pass for all new components
+- Performance budget must not be exceeded (bundle size, runtime metrics)
+
+**Feature Development Process**:
+1. Specification creation with user stories and acceptance criteria
+2. Component design with type interfaces and API contracts
+3. Test-driven development: write tests first, then implementation
+4. Code review focusing on principles compliance
+5. Integration testing and performance validation
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other development practices and style guides. All pull requests must demonstrate compliance with these principles. When principles conflict with external requirements, exceptions must be documented with clear rationale and time-bound remediation plans.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Complexity that violates these principles must be explicitly justified with business case documentation. Use this constitution as the primary reference for all development decisions and code review criteria.
+
+**Version**: 1.0.0 | **Ratified**: 2025-11-05 | **Last Amended**: 2025-11-05

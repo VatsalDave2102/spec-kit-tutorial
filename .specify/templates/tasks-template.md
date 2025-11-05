@@ -20,10 +20,11 @@ description: "Task list template for feature implementation"
 
 ## Path Conventions
 
-- **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
-- **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
+- **Next.js App Router**: `app/`, `components/`, `lib/` at repository root
+- **Components**: Organized by domain in `components/ui/`, `components/forms/`, etc.
+- **Server Components**: Default for data fetching and static content
+- **Client Components**: Only when interactivity required (marked with 'use client')
+- All tasks must comply with constitution principles for modularity and type safety
 
 <!-- 
   ============================================================================
@@ -46,30 +47,31 @@ description: "Task list template for feature implementation"
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-**Purpose**: Project initialization and basic structure
+**Purpose**: Next.js project initialization and constitution compliance setup
 
-- [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+- [ ] T001 Create Next.js App Router structure per implementation plan
+- [ ] T002 Configure TypeScript with strict mode and custom types
+- [ ] T003 [P] Setup ESLint, Prettier with Next.js config and accessibility rules
+- [ ] T004 [P] Configure Tailwind CSS with design system base
+- [ ] T005 [P] Setup testing framework (Jest + React Testing Library + Playwright)
 
 ---
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
-**Purpose**: Core infrastructure that MUST be complete before ANY user story can be implemented
+**Purpose**: Core Next.js infrastructure and constitution compliance
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-Examples of foundational tasks (adjust based on your project):
+- [ ] T006 Create base TypeScript interfaces in lib/types/
+- [ ] T007 [P] Implement error boundaries and not-found pages
+- [ ] T008 [P] Setup metadata API for SEO compliance
+- [ ] T009 Create reusable UI components following design system
+- [ ] T010 Configure loading states and Suspense boundaries
+- [ ] T011 Setup performance monitoring and Core Web Vitals tracking
+- [ ] T012 Implement accessibility testing utilities
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
-
-**Checkpoint**: Foundation ready - user story implementation can now begin in parallel
+**Checkpoint**: Foundation ready - feature components can now be built independently
 
 ---
 
@@ -83,17 +85,20 @@ Examples of foundational tasks (adjust based on your project):
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T013 [P] [US1] Component unit tests in tests/components/test_[component].test.tsx
+- [ ] T014 [P] [US1] Page integration tests in tests/pages/test_[feature].test.tsx
+- [ ] T015 [P] [US1] E2E user journey test in tests/e2e/[feature].spec.ts
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T016 [US1] Add validation and error handling
-- [ ] T017 [US1] Add logging for user story 1 operations
+- [ ] T016 [P] [US1] Create TypeScript interfaces in lib/types/[feature].ts
+- [ ] T017 [P] [US1] Create Server Component for data fetching in app/[feature]/page.tsx
+- [ ] T018 [P] [US1] Create UI components in components/[feature]/ following design system
+- [ ] T019 [US1] Implement Client Component for interactivity (if needed)
+- [ ] T020 [US1] Add proper loading.tsx and error.tsx files
+- [ ] T021 [US1] Implement input validation and error handling
+- [ ] T022 [US1] Add accessibility features and ARIA labels
+- [ ] T023 [US1] Optimize images and implement SEO metadata
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -107,15 +112,19 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
 
-- [ ] T018 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T024 [P] [US2] Component unit tests in tests/components/test_[component].test.tsx
+- [ ] T025 [P] [US2] Page integration tests in tests/pages/test_[feature].test.tsx
+- [ ] T026 [P] [US2] E2E user journey test in tests/e2e/[feature].spec.ts
 
 ### Implementation for User Story 2
 
-- [ ] T020 [P] [US2] Create [Entity] model in src/models/[entity].py
-- [ ] T021 [US2] Implement [Service] in src/services/[service].py
-- [ ] T022 [US2] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T023 [US2] Integrate with User Story 1 components (if needed)
+- [ ] T027 [P] [US2] Create TypeScript interfaces in lib/types/[feature].ts
+- [ ] T028 [P] [US2] Create Server Component in app/[feature]/page.tsx
+- [ ] T029 [P] [US2] Create reusable UI components in components/[feature]/
+- [ ] T030 [US2] Implement Client Component interactions (if needed)
+- [ ] T031 [US2] Add proper error boundaries and loading states
+- [ ] T032 [US2] Integrate with User Story 1 components (if needed)
+- [ ] T033 [US2] Implement accessibility and performance optimizations
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
